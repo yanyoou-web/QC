@@ -1,0 +1,29 @@
+name: Habitica同期
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - README.md
+      - .github/workflows/habitica.yml
+      - .github/scripts/habitica_sync.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: habitica-sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: python3 .github/scripts/habitica_sync.py
+        env:
+          HABITICA_USER_ID: ${{ secrets.HABITICA_USER_ID }}
+          HABITICA_API_TOKEN: ${{ secrets.HABITICA_API_TOKEN }}
