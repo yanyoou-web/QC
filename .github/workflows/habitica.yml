@@ -3,10 +3,10 @@ name: Habitica同期
 on:
   push:
     branches: [main]
-    paths:
-      - README.md
-      - .github/workflows/habitica.yml
-      - .github/scripts/habitica_sync.py
+    paths-ignore: [CLAUDE.md]
+  schedule:
+    - cron: "43 20 * * *" # 日本時間 5:43 新しい週のクエストと、前の日の日課
+    - cron: "17 14 * * *" # 日本時間 23:17 その日の日課
   workflow_dispatch:
 
 permissions:
